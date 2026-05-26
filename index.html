@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Simple Header -->
+    <header class="simple-header">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> Student Performance Prediction</h1>
+            <p>AI-Powered System Using SVM Machine Learning</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Info Card -->
+            <div class="info-card">
+                <h2>About This System</h2>
+                <p>This system predicts student academic performance (Low, Medium, or High) based on study habits, lifestyle, and behavioral patterns.</p>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <i class="fas fa-brain"></i>
+                        <strong>SVM Algorithm</strong>
+                        <span>RBF Kernel</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-chart-line"></i>
+                        <strong>71.5% Accuracy</strong>
+                        <span>3000 Students</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-database"></i>
+                        <strong>24 Features</strong>
+                        <span>Analyzed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Form -->
+            <div class="prediction-section">
+                <h2><i class="fas fa-clipboard-list"></i> Enter Student Information</h2>
+                
+                <form id="predictionForm">
+                    <!-- Demographics -->
+                    <div class="form-section">
+                        <h3>Demographics</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Age</label>
+                                <input type="number" id="age" min="15" max="30" value="20" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Gender</label>
+                                <select id="gender" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>City Type</label>
+                                <select id="city_type" required>
+                                    <option value="Urban">Urban</option>
+                                    <option value="Semi-Urban">Semi-Urban</option>
+                                    <option value="Rural">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Study Habits -->
+                    <div class="form-section">
+                        <h3>Study Habits</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Study Hours/Day</label>
+                                <input type="number" id="study_hours_per_day" step="0.1" min="0" max="24" value="4.0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Deep Work Sessions</label>
+                                <input type="number" id="deep_work_sessions" min="0" max="10" value="3" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Assignment Completion %</label>
+                                <input type="number" id="assignment_completion_rate" min="0" max="100" value="80" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Attendance %</label>
+                                <input type="number" id="attendance_percentage" min="0" max="100" value="85" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Behavior -->
+                    <div class="form-section">
+                        <h3>Digital Behavior</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Social Media Hours/Day</label>
+                                <input type="number" id="social_media_hours" step="0.1" min="0" max="24" value="2.0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Doomscrolling Before Sleep</label>
+                                <select id="doomscrolling_before_sleep" required>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Notifications/Day</label>
+                                <input type="number" id="notification_distractions" min="0" max="200" value="50" required>
+                            </div>
+                            <div class="form-field">
+                                <label>AI Tool Usage Hours/Day</label>
+                                <input type="number" id="ai_tool_usage_hours" step="0.1" min="0" max="24" value="1.0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Gaming Hours/Day</label>
+                                <input type="number" id="gaming_hours" step="0.1" min="0" max="24" value="1.5" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mental & Physical State -->
+                    <div class="form-section">
+                        <h3>Mental & Physical State</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Stress Level (1-10)</label>
+                                <input type="number" id="stress_level" min="1" max="10" value="5" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Motivation Level (1-10)</label>
+                                <input type="number" id="motivation_level" min="1" max="10" value="7" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Focus Score (1-10)</label>
+                                <input type="number" id="focus_score" step="0.1" min="1" max="10" value="6.0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Procrastination (1-10)</label>
+                                <input type="number" id="procrastination_index" min="1" max="10" value="5" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Mental State</label>
+                                <select id="mental_state" required>
+                                    <option value="Balanced">Balanced</option>
+                                    <option value="Focused">Focused</option>
+                                    <option value="Burnout">Burnout</option>
+                                    <option value="Distracted">Distracted</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Sleep Hours/Night</label>
+                                <input type="number" id="sleep_hours" step="0.1" min="0" max="24" value="7.0" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Caffeine Intake (cups/day)</label>
+                                <input type="number" id="caffeine_intake" min="0" max="20" value="2" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Physical Activity Hours/Day</label>
+                                <input type="number" id="physical_activity_hours" step="0.1" min="0" max="24" value="1.0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Indicators -->
+                    <div class="form-section">
+                        <h3>Performance Indicators</h3>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label>Burnout Risk (1-10)</label>
+                                <input type="number" id="burnout_risk" min="1" max="10" value="5" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Consistency Score (1-10)</label>
+                                <input type="number" id="consistency_score" min="1" max="10" value="6" required>
+                            </div>
+                            <div class="form-field">
+                                <label>Learning Style</label>
+                                <select id="learning_style" required>
+                                    <option value="Visual">Visual</option>
+                                    <option value="Audio">Audio</option>
+                                    <option value="Reading">Reading</option>
+                                    <option value="Practical">Practical</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Career Goal</label>
+                                <select id="career_goal" required>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Medical">Medical</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Research">Research</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-predict">
+                            <i class="fas fa-brain"></i> Predict Performance
+                        </button>
+                        <button type="reset" class="btn-reset">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <!-- Loading -->
+                <div id="loadingState" class="loading-box" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing student data...</p>
+                </div>
+
+                <!-- Result -->
+                <div id="resultCard" class="result-box" style="display: none;">
+                    <h2><i class="fas fa-check-circle"></i> Prediction Result</h2>
+                    <div class="result-main">
+                        <div class="result-label">Predicted Performance:</div>
+                        <div id="predictedPerformance" class="result-value"></div>
+                    </div>
+                    <div class="result-confidence">
+                        <strong>Confidence:</strong> <span id="confidenceValue"></span>
+                    </div>
+                    <div class="result-probabilities">
+                        <h3>Probability Distribution</h3>
+                        <div id="probabilityBars"></div>
+                    </div>
+                </div>
+
+                <!-- Error -->
+                <div id="errorCard" class="error-box" style="display: none;">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Error</h2>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="simple-footer">
+        <div class="container">
+            <p>Student Performance Prediction System | Final Assessment Project</p>
+            <p>Built with FastAPI, SVM (RBF Kernel), and Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+</body>
+</html>
